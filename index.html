@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PulseNews — Modern GNews Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <header id="mainHeader" class="header">
+    <div class="logo">PulseNews</div>
+    <nav id="nav" class="nav">
+      <a href="#top" class="nav-link">Home</a>
+      <a href="#trending" class="nav-link">Trending</a>
+      <a href="#latest" class="nav-link">Latest</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="searchInput" placeholder="Search headlines..." />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="filters">
+        <select id="countrySelect" title="Country">
+          <option value="">Country (any)</option>
+          <option value="us">United States</option>
+          <option value="gb">United Kingdom</option>
+          <option value="sa">Saudi Arabia</option>
+          <option value="eg">Egypt</option>
+          <option value="ae">UAE</option>
+        </select>
+
+        <select id="langSelect" title="Language">
+          <option value="">Language (any)</option>
+          <option value="en">English</option>
+          <option value="ar">Arabic</option>
+          <option value="fr">French</option>
+        </select>
+
+        <select id="categorySelect" title="Category">
+          <option value="">Category (any)</option>
+          <option value="general">General</option>
+          <option value="technology">Technology</option>
+          <option value="business">Business</option>
+          <option value="sports">Sports</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="health">Health</option>
+        </select>
+      </div>
+
+      <div class="theme-toggle">
+        <input id="themeCheckbox" type="checkbox" />
+        <label for="themeCheckbox" class="switch">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main">
+    <section class="hero">
+      <div class="parallax-layer layer-back"></div>
+      <div class="parallax-layer layer-mid"></div>
+      <div class="hero-content">
+        <h1 id="headlineTitle">Breaking & Exclusive</h1>
+        <p id="headlineDesc">Top stories updated live from GNews.</p>
+      </div>
+    </section>
+
+    <section id="trending" class="trending section">
+      <h2>Trending</h2>
+      <div id="trendingList" class="trending-list"></div>
+    </section>
+
+    <section id="latest" class="latest section">
+      <h2>Latest News</h2>
+      <div id="carousel" class="carousel">
+        <div id="carouselInner" class="carousel-inner"></div>
+        <div class="carousel-controls">
+          <button id="prevBtn">‹</button>
+          <button id="nextBtn">›</button>
+        </div>
+      </div>
+
+      <div id="articles" class="articles-grid"></div>
+  
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+ 
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> PulseNews — Built with GNews API</div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

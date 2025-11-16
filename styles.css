@@ -1,0 +1,130 @@
+/* styles.css - Modern Dark/Light news demo */
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --text:#e6eef8;
+  --muted:#9fb0c8;
+  --accent:#ff4d5a;
+  --glass: rgba(255,255,255,0.03);
+  --card: #0b1220;
+}
+body.light{
+  --bg:#f6f8fb;
+  --panel:#ffffff;
+  --text:#0b1220;
+  --muted:#445569;
+  --accent:#0077ff;
+  --glass: rgba(10,10,10,0.03);
+  --card: #ffffff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#08101a);
+  color:var(--text);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition:background .35s ease, color .35s ease;
+  scroll-behavior:smooth;
+}
+
+/* Header */
+.header{
+  position:fixed;
+  top:0; left:0; right:0;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 24px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), transparent);
+  backdrop-filter: blur(6px);
+  z-index:1000;
+  transition:height .25s, background .25s, transform .2s;
+}
+.header.shrink{height:56px; transform: translateY(-6px)}
+.logo{font-weight:700; letter-spacing:0.6px}
+.nav{display:flex; gap:12px; align-items:center}
+.nav-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:all .25s;
+}
+.nav-link:hover{color:var(--text); transform:translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.25)}
+.controls{display:flex; gap:12px; align-items:center}
+
+/* Search & filters */
+.search-wrap{display:flex; gap:8px; align-items:center}
+#searchInput{padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:var(--panel); color:var(--text)}
+#searchBtn{padding:8px 12px; border-radius:8px; border:none; background:var(--accent); color:white; cursor:pointer}
+
+/* selects */
+.filters select{margin-left:8px; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:var(--panel); color:var(--text)}
+
+/* theme toggle */
+.theme-toggle{margin-left:8px}
+.switch{
+  display:inline-block; width:56px; height:30px; background:var(--panel);
+  border-radius:999px; position:relative; cursor:pointer; padding:4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+.switch .slider{
+  position:absolute; width:22px; height:22px; background:var(--accent); border-radius:50%; left:4px; top:4px; transition:all .3s cubic-bezier(.2,.9,.3,1);
+}
+#themeCheckbox:checked + .switch .slider{ transform: translateX(26px); background:var(--accent)}
+
+/* Hero with parallax */
+.hero{height:360px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center}
+.parallax-layer{position:absolute; top:0; left:0; right:0; bottom:0; background-repeat:no-repeat; background-position:center; background-size:cover; opacity:0.12; transform:translateZ(0)}
+.layer-back{background-image:linear-gradient(120deg, rgba(0,0,0,0.25), transparent)}
+.layer-mid{background-image:linear-gradient(120deg, rgba(255,255,255,0.02), transparent)}
+.hero-content{position:relative; text-align:center; z-index:2}
+.hero-content h1{font-size:clamp(28px,4vw,48px); margin:0 0 8px}
+.hero-content p{margin:0; color:var(--muted)}
+
+/* Sections */
+.section{padding:84px 24px 48px; max-width:1200px; margin:0 auto}
+.trending-list{display:flex; gap:14px; overflow-x:auto; padding:12px 0}
+.trending-card{min-width:280px; border-radius:14px; padding:12px; background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02)); box-shadow: 0 8px 30px rgba(2,6,23,0.6); transition:transform .25s, box-shadow .25s}
+.trending-card:hover{transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.trending-card img{width:100%; height:140px; object-fit:cover; border-radius:10px}
+
+/* Carousel */
+.carousel{position:relative; overflow:hidden; border-radius:12px; margin-bottom:22px}
+.carousel-inner{display:flex; transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.carousel-item{min-width:100%; padding:20px; display:flex; gap:18px; align-items:center}
+.carousel-item img{width:40%; border-radius:10px; object-fit:cover; height:220px}
+.carousel-controls{position:absolute; top:50%; transform:translateY(-50%); right:12px; display:flex; gap:6px}
+.carousel-controls button{background:var(--glass); border:none; padding:8px 12px; border-radius:8px; cursor:pointer}
+
+/* Articles grid */
+.articles-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+.article{background:var(--card); padding:14px; border-radius:12px; transition:transform .2s, box-shadow .25s}
+.article:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+.article img{width:100%; height:160px; object-fit:cover; border-radius:10px}
+.article .meta{font-size:12px; color:var(--muted); margin-top:8px}
+.article h3{margin:8px 0}
+
+/* Footer */
+.footer{padding:28px 24px; border-top:1px solid rgba(255,255,255,0.03); margin-top:40px}
+.footer-grid{display:flex; gap:24px; justify-content:space-between; flex-wrap:wrap}
+.footer a{color:var(--muted); text-decoration:none}
+.footer-bottom{text-align:center; margin-top:16px; color:var(--muted)}
+
+/* responsive tweaks */
+@media (max-width:900px){
+  .nav{display:none}
+  .controls{gap:8px}
+  .hero{height:240px}
+}
+
+/* subtle entrance animations */
+.fade-in{opacity:0; transform:translateY(10px); animation:enter .7s forwards}
+@keyframes enter{to{opacity:1; transform:none}}
+
+/* smooth hover for links */
+a{transition:color .15s, transform .15s}
